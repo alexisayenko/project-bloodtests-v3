@@ -167,11 +167,11 @@ band), `FIELD_INPUT` (an inline text or select field), `OVERLINE`,
   `#plan`, `#medications`, `#reference`, `#account`) so
   browser back/forward always works. All Observations' non-default
   tabs are part of the hash too (`#all/trends`, `#all/in-range`).
-- **Shell, by width.** From 768px up: a white top bar (mark and
-  wordmark linking to Monitoring Panels, a lock and "Your data stays in
-  this browser") over a left sidebar listing the sections with a line
-  icon each, Account pinned to its foot; the active section is a soft
-  teal pill. The sidebar is fixed under the top bar and never scrolls:
+- **Shell, by width.** From 768px up: a left sidebar spanning the
+  full height, headed by the mark and wordmark (linking to Monitoring
+  Panels) and listing the sections with a line icon each, Account pinned
+  to its foot; the active section is a soft teal pill. There is no top
+  bar. The sidebar is fixed and never scrolls:
   the page and the footer are offset by its width (232px, 200px below
   1024px), items are padded 8px × 12px, and the three-line tagline,
   vertically centered in the free space above Account, hides below a

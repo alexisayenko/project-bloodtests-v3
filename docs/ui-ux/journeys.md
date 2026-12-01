@@ -12,7 +12,7 @@ For the journey concept and how it relates to screens, see
 [`README.md`](README.md).
 
 Every journey starts from the section nav: from 768px up a left sidebar
-under a top bar, on a phone the wrapping top nav. Both list the same
+spanning the full height, on a phone the wrapping top nav. Both list the same
 nine sections in the same order — Get Started, Diagnostic Reports, All
 Observations, Monitoring Panels, Hormonal Pathways, Scheduled Visits,
 Medications, Reference Book, Account (the sidebar pins Account to its

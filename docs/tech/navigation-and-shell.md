@@ -60,25 +60,27 @@ redirect adds no history entry and Back cannot loop into it.
 
 ## App shell from 768px up
 
-`AppShell.tsx`: a white top bar (`TopBar.tsx` — mark and wordmark linking to
-Monitoring Panels; a lock and "Your data stays in this browser" when signed
-out, a cloud-check icon and "Synced to your account" when signed in) over a
-left sidebar (`SideNav.tsx`) listing all `NAV_ITEMS` with a line icon each —
-`lucide-react`'s, except `customIcons.tsx`'s `PillIcon` (Medications) and
-`PathwaysIcon` (Hormonal Pathways), drawn to the same stroke and size —
-Account pinned to its foot above a « / » collapse toggle, and a three-line
-tagline centered in the free space, hidden below a 760px viewport height.
-The active item is a soft teal pill; active and blocked state come from
-`isNavItemActive` / `isNavItemBlocked`.
+`AppShell.tsx` renders a left sidebar (`SideNav.tsx`) spanning the full
+viewport height; there is no top bar (`TopBar.tsx` is gone, and the
+"Your data stays in this browser" / "Synced to your account" badge went with
+it). The sidebar's head is the Paneloom mark and wordmark, linking to
+Monitoring Panels, above all `NAV_ITEMS` except Account, each with a line
+icon — `lucide-react`'s, except `customIcons.tsx`'s `PillIcon` (Medications)
+and `PathwaysIcon` (Hormonal Pathways), drawn to the same stroke and size.
+Account is pinned to the foot, and a three-line tagline ("Your results. Your
+history. In your browser.") is centered in the free space, hidden below a
+760px viewport height. The active item is a soft teal pill; active and
+blocked state come from `isNavItemActive` / `isNavItemBlocked`.
 
-The sidebar is `position: fixed` under the top bar and never scrolls;
-`.mc-page` and the footer (`.mc-footer`) are offset by its width
+The sidebar is `position: fixed` from the top of the viewport and never
+scrolls; `.mc-page` and the footer (`.mc-footer`) are offset by its width
 (`--mc-sidebar-w`, 232px, 200px below 1024px) — fixed rather than sticky
-because the footer sits outside the shell. The toggle collapses it to a 64px
-icon rail (labels and tagline hidden, each item named by `aria-label` and a
-tooltip): `AppShell` stamps `data-sidebar-collapsed` on the root element,
-since the footer outside the shell reads the same width variable, and
-`web/src/data/storage/sidebarCollapsed.ts` keeps the choice under
+because the footer sits outside the shell. A small round chevron toggle,
+fixed on the sidebar's right edge near the top, collapses it to a 64px icon
+rail (labels, wordmark and tagline hidden, each item named by `aria-label`
+and a tooltip): `AppShell` stamps `data-sidebar-collapsed` on the root
+element, since the footer outside the shell reads the same width variable,
+and `web/src/data/storage/sidebarCollapsed.ts` keeps the choice under
 `bloodtests_sidebar_collapsed_v1` (`"true"`, the key removed when expanded).
 
 Phones keep the wrapping `NavBar` (brand mark plus the same labels) until
