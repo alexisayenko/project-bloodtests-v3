@@ -80,7 +80,7 @@ jobs:
       # without coverage.
       - name: SonarCloud scan
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
 
   # ---------------------------------------------------------------------------
   # KNOWN AND ACCEPTED: this deploy publishes NO share-link payloads.
